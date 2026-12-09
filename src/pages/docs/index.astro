@@ -3,9 +3,9 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import {getDocsNav} from '~/lib/docs-nav';
 const items=(await getDocsNav()).flatMap(g=>g.items);
 ---
-<BaseLayout title="Guide — nSealr" description="Set up your identity, sign requests and connect a Nostr client.">
- <section class="container guide"><p class="eyebrow">// guide</p><h1>Use nSealr.</h1>
-  <p class="lead">Your identity, your device, your choice.</p>
+<BaseLayout title="Status — nSealr" description="What exists today and what was checked on a real board.">
+ <section class="container guide"><p class="eyebrow">// status</p><h1>Pre-release.</h1>
+  <p class="lead">A guide returns when its steps were done on a real board.</p>
   <div>{items.map(item=><a class="surface" href={item.href}><span>{item.title}</span><span aria-hidden="true">→</span></a>)}</div>
  </section>
 </BaseLayout>

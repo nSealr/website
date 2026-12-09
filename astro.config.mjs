@@ -11,6 +11,13 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   integrations: [mdx(), sitemap()],
+  redirects: {
+    '/docs/use/': '/docs/status/',
+    '/docs/recovery/': '/docs/status/',
+    '/docs/clients/': '/docs/status/',
+    '/docs/device/': '/docs/status/',
+    '/docs/threshold/': '/docs/status/'
+  },
   markdown: {
     syntaxHighlight: 'shiki',
     shikiConfig: {
