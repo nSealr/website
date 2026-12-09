@@ -2,7 +2,7 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Hero from '~/components/Hero.astro';
 const steps = [
-  ['01', 'Load your identity', 'Create recovery words, enter an nsec, or scan a backup. Check your public identity before use.'],
+  ['01', 'Load your identity', 'Make new recovery words, or enter recovery words or an nsec. Check your public identity before use.'],
   ['02', 'Read the request', 'Scan from the companion. See what you are signing, who it affects, and the content.'],
   ['03', 'Return the signature', 'Approve on the device. Scan the response with the companion and return to your client.'],
 ];
@@ -16,14 +16,14 @@ const steps = [
   <section class="container section split">
     <div><p class="eyebrow">// less to trust</p><h2>Your key stays<br />with you.</h2></div>
     <div><p class="lead">The connected client prepares the request. The device checks it and calculates the event ID. Your approval applies to that request alone.</p>
-      <p class="muted">Use battery power for signing. Keep recovery words and passphrases away from the connected computer.</p>
-      <a href="/docs/use/">Read the signing flow →</a></div>
+      <p class="muted">This is a pre-release: use test keys only. A computer on the USB cable is a risk.</p>
+      <a href="/docs/status/">Read the status →</a></div>
   </section>
   <section class="container section split">
     <div><p class="eyebrow">// fit your client</p><h2>Standard Nostr.<br />Offline signing.</h2></div>
     <div><p class="lead">The companion connects the QR device to clients through browser signing and remote signer methods.</p>
       <p class="muted">NIP-07 in the browser. NIP-46 for remote connections. Normal Nostr events and signatures.</p>
-      <a href="/docs/clients/">Connect a client →</a></div>
+      <a href="/connect/">Open the companion →</a></div>
   </section>
 </BaseLayout>
 <style>

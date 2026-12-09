@@ -41,6 +41,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
     <Header />
+    <p class="prerelease" role="note">Pre-release. No firmware is released yet. Use test keys only. <a href="/docs/status/">Status</a></p>
     <main id="main">
       <slot />
     </main>

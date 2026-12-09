@@ -171,3 +171,14 @@ img, svg, video { max-width: 100%; height: auto; display: block; }
   color: var(--accent-soft);
   font-size: var(--text-base);
 }
+.prerelease {
+  margin: 0;
+  padding: var(--space-4) var(--gutter);
+  background: var(--pending-bg);
+  border-bottom: 1px solid var(--border);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  text-align: center;
+}
+.prerelease a { color: var(--fg-strong); text-decoration: underline; }

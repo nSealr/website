@@ -1,0 +1,54 @@
+---
+title: Status
+description: What exists today and what was checked on a real board.
+order: 1
+---
+
+nSealr is a pre-release. No firmware binary is released yet. Use test keys only.
+
+## What exists
+
+- Firmware source for the Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 board.
+- A web companion that connects the device to Nostr clients with NIP-46 and NIP-07.
+- Automated tests on a computer for the signing core, the companion and the device screens.
+
+## What was checked on a real board
+
+- A diagnostic build detected USB power and took three camera pictures.
+- A full signing round trip by QR on the board: not done yet.
+
+## What comes next
+
+Version 0.1 means "works on the developer's board, test keys only". It has a firmware
+binary and flashing steps in one GitHub release. A guide returns
+to this site when its steps were done on a real board.
+
+Follow the work in the [milestone v0.1](https://github.com/nSealr/nsealr/milestone/19)
+and the [open issues](https://github.com/nSealr/nsealr/issues).
+
+## Limits of version 0.1
+
+- Pre-release. Test keys only. No external security audit. No second person reads each change.
+- nSealr does not enable secure boot or flash encryption. A person with USB access can replace the firmware. A replaced firmware can read a key that you load and can turn the radio on. The device cannot show which firmware it runs.
+- A computer on the USB cable can reset the chip and may read its memory.
+- New words come from the hardware random generator of the chip, or only from dice rolls with the dice option (not checked on the board). The generator output was not measured on this board.
+- For an event that the device cannot name, it shows the raw content and tags. It cannot tell you what the event does.
+- The screen shows ASCII. Every other character is shown as an escape such as `\u{e8}`.
+- At most 256 tags per event, so a follow list with more than 256 entries cannot be signed. One QR round trip per signature.
+- A paper backup is the key in clear.
+- The firmware needs chip revision v3.0 or later.
+
+## Radio
+
+The board has an ESP32-C6 radio chip. The firmware drives the enable pin of that chip low
+after it starts and checks the pin in every loop. After power-on and after each restart,
+until the firmware starts, the chip is not held in reset. Nobody measured the radio output.
+This is a firmware control, not a hardware air gap. The board also has two USB ports, an SD
+card slot and a microphone. The firmware does not use them for data.
+
+## Report a problem
+
+Open a [source issue](https://github.com/nSealr/nsealr/issues) with the board, the
+software version and the steps. Never include a private key or recovery words. Use the
+[private report form](https://github.com/nSealr/nsealr/security/advisories/new) for a
+vulnerability.
